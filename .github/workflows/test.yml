@@ -1,0 +1,21 @@
+name: test
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  node:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [18, 20, 22]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - run: node --test test/*.test.js
+      - run: |
+          node bin/osha-rate.js --recordable 6 --dart 3 --lost 2 --days 25 --hours 400000 --industry construction
+          node bin/osha-rate.js --max-cases --target 2.0 --hours 300000

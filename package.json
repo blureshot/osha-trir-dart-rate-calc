@@ -1,0 +1,11 @@
+{
+  "name": "osha-trir-dart-rate-calc",
+  "version": "1.0.0",
+  "private": true,
+  "description": "OSHA incident rate calculator: TRIR, DART, LTIR and Severity Rate from OSHA 300A cases and hours (cases x 200,000 / hours), compared with BLS industry averages. Browser page and Node CLI, no dependencies.",
+  "license": "MIT",
+  "bin": { "osha-rate": "bin/osha-rate.js" },
+  "main": "src/osha.js",
+  "engines": { "node": ">=18" },
+  "scripts": { "test": "node --test test/*.test.js", "start": "node bin/osha-rate.js --recordable 6 --dart 3 --lost 2 --days 25 --hours 400000 --industry construction" }
+}

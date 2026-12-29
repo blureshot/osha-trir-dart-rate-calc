@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>OSHA TRIR, DART, LTIR and Severity Rate calculator</title>
+<meta name="description" content="Calculate OSHA TRIR, DART, LTIR and Severity Rate from OSHA 300A cases and hours worked (cases x 200,000 / hours) and compare them with BLS industry averages. Runs in your browser.">
+<link rel="canonical" href="https://blureshot.github.io/osha-trir-dart-rate-calc/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230b6bcb'/%3E%3Cpath d='M4 11l3-4 2 2 3-4' stroke='%23fff' stroke-width='1.6' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>OSHA TRIR, DART, LTIR and Severity Rate calculator</h1>
+  <p class="lead">Enter the case counts and hours from your OSHA Form 300A. Each rate is cases x 200,000 / total hours worked, so it reads as cases per 100 full-time workers. Nothing leaves your browser.</p>
+</header>
+<main class="grid">
+  <section class="card">
+    <h2>OSHA 300A numbers</h2>
+    <label>Total recordable cases (G + H + I + J)<input id="rec" type="number" min="0" step="1" value="6"></label>
+    <label>DART cases: days away + job transfer or restriction (H + I)<input id="dart" type="number" min="0" step="1" value="3"></label>
+    <label>Days-away-from-work cases (H)<input id="lt" type="number" min="0" step="1" value="2"></label>
+    <label>Days away from work (K), for the Severity Rate<input id="days" type="number" min="0" step="1" value="25"></label>
+    <div class="row">
+      <label>Total hours worked<input id="hours" type="number" min="0" step="1" value="400000"></label>
+      <label>or average employees<input id="emp" type="number" min="0" step="1" placeholder="x 2,000 h"></label>
+    </div>
+    <label>Compare with BLS industry<select id="ind"></select></label>
+  </section>
+  <section class="card" id="out">
+    <h2>Rates per 100 full-time workers</h2>
+    <dl class="kv">
+      <dt>TRIR</dt><dd id="r-trir">-</dd>
+      <dt>DART</dt><dd id="r-dart">-</dd>
+      <dt>LTIR</dt><dd id="r-ltir">-</dd>
+      <dt>Severity Rate</dt><dd id="r-sev">-</dd>
+    </dl>
+    <p class="msg" id="msg"></p>
+    <h2>TRIR target</h2>
+    <label>Target TRIR<input id="target" type="number" min="0" step="0.1" value="2.0"></label>
+    <p id="maxc" class="msg"></p>
+  </section>
+  <section class="card wide">
+    <h2>Formulas</h2>
+    <table>
+      <tr><th>Rate</th><th>Formula</th><th>300A columns</th></tr>
+      <tr><td>TRIR</td><td><code>recordable cases x 200,000 / hours</code></td><td>G + H + I + J</td></tr>
+      <tr><td>DART</td><td><code>DART cases x 200,000 / hours</code></td><td>H + I</td></tr>
+      <tr><td>LTIR</td><td><code>days-away cases x 200,000 / hours</code></td><td>H</td></tr>
+      <tr><td>Severity Rate</td><td><code>days away x 200,000 / hours</code></td><td>K</td></tr>
+    </table>
+    <p class="msg">200,000 hours = 100 employees x 40 hours a week x 50 weeks. BLS averages: Survey of Occupational Injuries and Illnesses, 2024 industry rate table (TRC, DART, days away). For transportation and health care a DART average is not used here. LTIR is compared with the BLS days-away-from-work rate.</p>
+  </section>
+</main>
+<footer>
+  <p>MIT licensed, source on <a href="https://github.com/blureshot/osha-trir-dart-rate-calc">GitHub</a>. Need the public OSHA inspection and citation record of a contractor? <a href="https://oshaverify.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=osha-trir-dart-rate-calc" rel="noopener">OSHAVerify</a> looks it up by company name.</p>
+</footer>
+<script src="src/osha.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
