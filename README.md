@@ -49,6 +49,22 @@ $ node bin/osha-rate.js --recordable 1 --employees 50 --json
 
 Industries for `--industry`: `private`, `construction`, `specialty`, `manufacturing`, `transport`, `health`. Exit code 1 on invalid input.
 
+## Homebrew
+
+```sh
+brew install blureshot/tap/osha-trir-dart-rate-calc
+osha-rate --help
+```
+
+## Docker
+
+Public image (`node:20-alpine`, runs as a non-root user):
+
+```sh
+docker run --rm ghcr.io/blureshot/osha-trir-dart-rate-calc --recordable 6 --dart 3 --lost 2 --days 25 --hours 400000 --industry construction
+docker run --rm ghcr.io/blureshot/osha-trir-dart-rate-calc --recordable 4 --employees 120 --json
+```
+
 ## Library
 
 ```js
